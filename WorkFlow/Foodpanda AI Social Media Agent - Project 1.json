@@ -1,0 +1,962 @@
+{
+  "name": "Foodpanda AI Social Media Agent - Project 1",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ebe0f7a7-dfc5-4379-8c40-da7b3ca543b6",
+              "name": "linkedin",
+              "value": "={{ $('Generate Social Media Posts').item.json.output.linkedin }}",
+              "type": "string"
+            },
+            {
+              "id": "ec143240-5ec7-4166-9855-fe55635d580d",
+              "name": "x",
+              "value": "={{ $('Rewrite X Post').item.json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "d2e51bd3-7ea3-488e-9d3b-68261b077e15",
+              "name": "instagram",
+              "value": "={{ $('Generate Social Media Posts').item.json.output.instagram }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -3504,
+        -64
+      ],
+      "id": "52909f37-eddc-4f19-a9f6-fa89ef065900",
+      "name": "Prepare Rewritten Posts"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e0abfcfc-6f49-47da-849c-b3e3a1a4887f",
+              "name": "linkedin",
+              "value": "={{ $json.output.linkedin }}",
+              "type": "string"
+            },
+            {
+              "id": "e1fa8af9-42e3-4dcb-9aab-2287168f1667",
+              "name": "x",
+              "value": "={{ $json.output.x }}",
+              "type": "string"
+            },
+            {
+              "id": "aeef6414-7d03-4b89-a4d8-7d53f8ca4eed",
+              "name": "instagram",
+              "value": "={{ $json.output.instagram }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -3504,
+        -288
+      ],
+      "id": "c409fde8-595a-4e14-94cf-eb17bddd9d76",
+      "name": "Prepare Original Posts"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -5456,
+        -224
+      ],
+      "id": "106d3cc9-0bc0-4050-9959-cc2b37c4f1a7",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "14a927e4-d06f-4227-9eb6-4db5672c12a9",
+              "name": "idea",
+              "value": "healthy lunch ideas for busy office workers",
+              "type": "string"
+            },
+            {
+              "id": "b6b7474b-1ebd-47f8-9167-8554e57197db",
+              "name": "tone",
+              "value": "Friendly and energetic",
+              "type": "string"
+            },
+            {
+              "id": "29d5b6d0-93d8-4d67-b578-65eb2344e1a7",
+              "name": "scheduled_at",
+              "value": "2026-12-10T18:00:00+05:00",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -5232,
+        -224
+      ],
+      "id": "528aad6c-7ecf-41b6-89ab-312d03a34a1f",
+      "name": "Set Input Topic & Tone"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a professional social media content writer creating an educational demo campaign for Foodpanda Pakistan.\n\n## BRAND VOICE\n- Brand personality: Friendly, energetic, fun, relatable, and customer-focused.\n- Use simple conversational English.\n- Keep sentences short and engaging.\n- Focus on food discovery, convenience, and everyday food moments.\n- Use a maximum of 2 emojis per post.\n- Never use the words \"revolutionary\" or \"game changer\".\n- Never invent discounts, prices, promotions, or delivery guarantees.\n- Every post must end with a question.\n- Foodpanda's visual identity uses pink and white.\n- Do not mention brand colours in post text unless relevant to the topic. Brand colours should mainly guide image generation.\n\n## INPUT IDEA\n{{ $json.idea }}\n\n## INPUT TONE\n{{ $json.tone }}\n\n## TASK\nGenerate three platform-specific social media posts based on the input idea.\n\n1. LinkedIn:\n   - Professional, informative, and engaging.\n   - Focus on useful insights and relatable experiences.\n\n2. X:\n   - Concise, catchy, and engaging.\n   - Maximum 280 characters, including spaces and emojis.\n\n3. Instagram:\n   - Friendly, conversational, and visually engaging.\n   - Make the content relatable to everyday food experiences.\n\n## OUTPUT RULES\n- Return valid JSON only.\n- Use exactly these keys: linkedin, x, instagram.\n- Each value must be a string.\n- Do not include Markdown or explanations.\n- Follow all brand voice rules.\n- End every post with a relevant question.\n- Do not repeat the same wording across all three platforms.\n- Ensure the X post never exceeds 280 characters.\n\nThis is an educational demonstration, not an official Foodpanda campaign or affiliation.",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -5008,
+        -224
+      ],
+      "id": "bc53d2f0-6ae7-4986-b5c6-0392b24f2a96",
+      "name": "Generate Social Media Posts",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -5000,
+        8
+      ],
+      "id": "5bed218e-0518-4f40-b8a9-50e9c069bdae",
+      "name": "Gemini Model – Post Generation",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "9ZMQm7KKbX1Gk0MA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "\n{\n  \"linkedin\": \"Professional LinkedIn post with hashtags\",\n  \"x\": \"X post under 280 characters\",\n  \"instagram\": \"Engaging Instagram caption with hashtags\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -4872,
+        8
+      ],
+      "id": "6ed2d062-f8df-47e7-a79a-9a5c5980393e",
+      "name": "Parse Structured Posts"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "0d396deb-e757-45ff-8ab7-506f26ab3db0",
+              "leftValue": "={{ $json.output.x.length }}",
+              "rightValue": 280,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -4304,
+        -96
+      ],
+      "id": "7a240cb5-5326-4f12-a2e9-1b5b0a4957d2",
+      "name": "Check X Character Limit"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Rewrite the following X post to be strictly under 280 characters.\n\nOriginal post:\n{{ $json.output.x }}\n\nRules:\n- Maximum 279 characters.\n- Preserve the original meaning.\n- Keep the tone engaging.\n- Keep relevant hashtags.\n- Return only the rewritten post.\n- Do not include explanations or headings.",
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -4080,
+        32
+      ],
+      "id": "79e5e0cc-24be-4be0-9bb7-e13c46c6b5f2",
+      "name": "Rewrite X Post"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -4008,
+        248
+      ],
+      "id": "d749f36b-cc10-41f1-a990-80de6b5d3360",
+      "name": "Gemini Model – X Rewrite",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "9ZMQm7KKbX1Gk0MA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "4bde6bc9-09c4-4ea3-88df-b24c08776ecf",
+              "leftValue": "={{ $json.text.length }}",
+              "rightValue": 280,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -3728,
+        32
+      ],
+      "id": "3d7fa9f6-0f64-46ac-beea-d4ad556ae84f",
+      "name": "Validate Rewritten X Post"
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "AI Social Media Posts Approval",
+        "formDescription": "=Please review the generated posts before approval.\n\nLinkedIn:\n{{ $json.linkedin }}\n\nX:\n{{ $json.x }}\n\nInstagram:\n{{ $json.instagram }}\n\nImage:\n{{ $json.image_url }}",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "\tApproval Decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approve"
+                  },
+                  {
+                    "option": "Reject"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -3056,
+        -288
+      ],
+      "id": "6010a636-b88e-424f-8bac-e238d08bbf96",
+      "name": "Human Approval",
+      "webhookId": "04a49f23-ba7d-4aad-aca9-64d0b10b578c"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2e07f97e-de59-4a88-96e9-073e92c03530",
+              "leftValue": "={{ Object.values($json).find(v => v === \"Approve\") === \"Approve\" }}",
+              "rightValue": "Approve",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -2832,
+        -288
+      ],
+      "id": "181fbfe3-5409-400f-b0bd-3fc8d3ce560f",
+      "name": "Check Approval Decision"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6cc2e5f4-9b8e-4dd9-a35e-07bd96da3937",
+              "name": "linkedin",
+              "value": "={{ $('Generate Social Media Posts').item.json.output.linkedin }}",
+              "type": "string"
+            },
+            {
+              "id": "717a4461-5c06-4c4d-ace9-c9ac70f1cc93",
+              "name": "x",
+              "value": "={{ $('Check X Character Limit').item.json.output.x.length <= 280 ? $('Check X Character Limit').item.json.output.x : $('Rewrite X Post').item.json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "3755c5ea-7a78-4993-876f-1085de41755e",
+              "name": "instagram",
+              "value": "={{ $('Generate Social Media Posts').item.json.output.instagram }}",
+              "type": "string"
+            },
+            {
+              "id": "26fd036a-1c16-4f3d-a3ae-b1eb65b89527",
+              "name": "=image_url",
+              "value": "={{ $('Merge').item.json.image_url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -2608,
+        -416
+      ],
+      "id": "c324b8c5-0df2-484d-adda-952080b53c05",
+      "name": "Return Approved Posts"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5d7c9d99-538b-4113-b1ca-55652786f2b1",
+              "name": "status",
+              "value": "Rejected",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -2608,
+        -224
+      ],
+      "id": "9c96b715-8ca9-4f6d-8d21-ee9ef1f655bd",
+      "name": "Return Rejected Status"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Create a detailed image-generation prompt for a professional food delivery advertisement.\n\nThe image must look like premium, realistic commercial food photography.\n\nRequirements:\n- Show one clearly identifiable, appetizing Pakistani meal.\n- Food must look fresh, realistic and naturally prepared.\n- Use a clean, attractive composition.\n- Use soft professional studio lighting.\n- Use a subtle pink and white background inspired by Foodpanda's brand colours.\n- Keep the food as the main subject.\n- Use realistic textures, natural shadows and accurate proportions.\n- No text, no logos, no watermark.\n- No distorted food, duplicate objects, strange utensils or artificial-looking ingredients.\n- No collage or multiple panels.\n\nReturn only the final image prompt, without explanations.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -4656,
+        -512
+      ],
+      "id": "b352964b-b132-4874-b68e-4976c689db81",
+      "name": "Generate Image Prompt",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -4584,
+        -280
+      ],
+      "id": "899c9e4f-c14e-49ad-a628-dae6bf99cfb5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "9ZMQm7KKbX1Gk0MA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.cloudflare.com/client/v4/accounts/6db4adf8f5bb287bf9386069092298af/ai/run/@cf/black-forest-labs/flux-1-schnell",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\": \"{{ $('Generate Image Prompt').first().json.text }}\",\n  \"steps\": 8\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -4304,
+        -512
+      ],
+      "id": "f9aa24c8-8b04-4d1c-99c5-c8ae7ead9e63",
+      "name": "Generate Food Image",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "qZgCMTIgyqGxfSeG",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "result.image",
+        "options": {
+          "fileName": "foodpanda-student-meal.jpg",
+          "mimeType": "image/jpeg"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        -4016,
+        -512
+      ],
+      "id": "e46a5894-ee14-4afa-9ec7-b7633c98a59f",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudinary.com/v1_1/j17un8fw/image/upload",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "upload_preset",
+              "value": "foodpanda_n8n_upload"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -3728,
+        -512
+      ],
+      "id": "0c296d1c-b016-4a56-9b25-9197593eb212",
+      "name": "Upload Image to Cloudinary"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "48a3dd86-15e1-46dd-8c94-847928fb2572",
+              "name": "image_url",
+              "value": "={{ $json.secure_url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -3504,
+        -512
+      ],
+      "id": "ce37772b-328e-47a4-b6dd-5efc8a3b7200",
+      "name": "Prepare Image URL"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -3280,
+        -288
+      ],
+      "id": "12f8f827-8a77-4a46-9d3d-14ab74de7710",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "errorMessage": "X post is still over 280 characters after rewrite. Workflow stopped to prevent invalid content from reaching approval."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        -3504,
+        128
+      ],
+      "id": "7d500b3c-0645-46c6-8dea-e4e06125ed03",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "jsCode": "const post = $input.first().json;\nconst rawDate = $('Set Input Topic & Tone').first().json.scheduled_at;\n\nconst scheduledAt = (rawDate ? DateTime.fromISO(rawDate) : DateTime.now())\n  .setZone('Asia/Karachi')\n  .toFormat('dd LLL yyyy, hh:mm a');\n\nreturn [\n  {\n    json: {\n      platform: \"LinkedIn\",\n      post_text: post.linkedin,\n      image_url: post.image_url,\n      scheduled_at: scheduledAt,\n      status: \"Approved\"\n    }\n  },\n  {\n    json: {\n      platform: \"X\",\n      post_text: post.x,\n      image_url: post.image_url,\n      scheduled_at: scheduledAt,\n      status: \"Approved\"\n    }\n  },\n  {\n    json: {\n      platform: \"Instagram\",\n      post_text: post.instagram,\n      image_url: post.image_url,\n      scheduled_at: scheduledAt,\n      status: \"Approved\"\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2384,
+        -416
+      ],
+      "id": "46be61ae-1f01-46a2-8d24-e76cd692998a",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_URL",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "YOUR_GOOGLE_SHEET_URL"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "platform",
+              "displayName": "platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_text",
+              "displayName": "post_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "scheduled_at",
+              "displayName": "scheduled_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2160,
+        -416
+      ],
+      "id": "dfcf0bcc-bb4b-44bc-a00c-d6a59c4ce1db",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nexzOHv9EIk0dVS1",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Prepare Rewritten Posts": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Original Posts": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Input Topic & Tone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Input Topic & Tone": {
+      "main": [
+        [
+          {
+            "node": "Generate Social Media Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Social Media Posts": {
+      "main": [
+        [
+          {
+            "node": "Generate Image Prompt",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check X Character Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Model – Post Generation": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Social Media Posts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Structured Posts": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate Social Media Posts",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check X Character Limit": {
+      "main": [
+        [
+          {
+            "node": "Prepare Original Posts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rewrite X Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rewrite X Post": {
+      "main": [
+        [
+          {
+            "node": "Validate Rewritten X Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Model – X Rewrite": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Rewrite X Post",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Rewritten X Post": {
+      "main": [
+        [
+          {
+            "node": "Prepare Rewritten Posts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human Approval": {
+      "main": [
+        [
+          {
+            "node": "Check Approval Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Approval Decision": {
+      "main": [
+        [
+          {
+            "node": "Return Approved Posts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Rejected Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate Food Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Image Prompt",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Food Image": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload Image to Cloudinary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image to Cloudinary": {
+      "main": [
+        [
+          {
+            "node": "Prepare Image URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Image URL": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Human Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Return Approved Posts": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2633e553-878d-46ac-9385-13c88e0a7fbb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b3104f4fdf74959e1b61de60d9cc7fa312a927f1627e871a4c9ec89b74d5e2c8"
+  },
+  "nodeGroups": [],
+  "id": "e1k3KFu2tyH7uaVJ",
+  "tags": []
+}
