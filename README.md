@@ -91,7 +91,6 @@ Add the workflow export and screenshots after checking them for secrets and priv
 Demo
 Add the 2-minute Loom demo URL here:
 
-YOUR_LOOM_DEMO_LINK
-Repository
-YOUR_GITHUB_REPOSITORY
+[YOUR_LOOM_DEMO_LINK](https://www.loom.com/share/1dd7e0fdd16f4706ae5396768e327ed9)
+
 
